@@ -1,0 +1,10 @@
+{
+  "name": "dsh-vpetlink",
+  "version": "0.4.1",
+  "private": true,
+  "license": "Apache-2.0",
+  "type": "module",
+  "main": "./index.js",
+  "files": ["index.js", "chat.js", "chat.json", "status.json", "cordis.patch.yml"],
+  "dsh": { "bundle": { "patch": "./cordis.patch.yml" } }
+}

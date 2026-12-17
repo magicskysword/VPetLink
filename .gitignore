@@ -1,0 +1,24 @@
+**/bin/
+**/obj/
+/artifacts/
+.vs/
+.idea/
+*.user
+*.suo
+*.log
+.env
+.env.*
+!.env.example
+*.pem
+*.pfx
+*.key
+
+# 本地存档、钩子备份和 DSH 安装时生成的配对信息
+**/ModData/VPetLink/
+work*.pet/
+*.vpetlink-*.bak
+**/deepseek/chat.json
+**/deepseek/status.json
+/tools/DeepSeek.VPetLink/chat.json
+/tools/DeepSeek.VPetLink/status.json
+/tools/DeepSeek.VPetLink/installed.json

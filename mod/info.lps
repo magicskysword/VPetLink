@@ -1,0 +1,6 @@
+vupmod#VPetLink:|author#magicskysword:|gamever#11083:|ver#908:|
+intro#联动多个本机 Agent，与桌宠对话，用小小桌宠查看会话和子代理状态。退订前请到「链接设置 → 清理」移除钩子和 DSH 桥接。直接退订会保留这些外部配置。:|
+lang#zh-Hans:|VPetLink#萝莉链接:|
+lang#zh-Hant:|VPetLink#蘿莉連結:|萝莉链接#蘿莉連結:|联动多个本机 Agent，与桌宠对话，用小小桌宠查看会话和子代理状态。退订前请到「链接设置 → 清理」移除钩子和 DSH 桥接。直接退订会保留这些外部配置。#串連本機多個 Agent，和桌寵聊天，透過小小桌寵查看工作階段與子代理的狀態。取消訂閱前，請到「連結設定 → 清理」移除掛鉤與 DSH 橋接程式。直接取消訂閱會保留這些外部設定。:|
+lang#en:|VPetLink#VPetLink:|萝莉链接#VPetLink:|联动多个本机 Agent，与桌宠对话，用小小桌宠查看会话和子代理状态。退订前请到「链接设置 → 清理」移除钩子和 DSH 桥接。直接退订会保留这些外部配置。#Link local agents, chat with your pet, and track sessions and subagents with mini pets. Before unsubscribing, remove hooks and DSH bridges in Link settings → Cleanup. Otherwise those settings remain.:|
+lang#ja:|VPetLink#VPetLink:|萝莉链接#VPetLink:|联动多个本机 Agent，与桌宠对话，用小小桌宠查看会话和子代理状态。退订前请到「链接设置 → 清理」移除钩子和 DSH 桥接。直接退订会保留这些外部配置。#PC 上の複数のエージェントと連携。ペットとおしゃべりしながら、ミニペットでセッションやサブエージェントの状態を確認できます。サブスクライブを解除する前に「連携設定 → 整理」でフックと DSH ブリッジを削除してください。そのまま解除すると外部設定が残ります。:|

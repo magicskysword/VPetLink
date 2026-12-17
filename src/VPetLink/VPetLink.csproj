@@ -1,0 +1,42 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <AssemblyName>VPet.Plugin.VPetLink</AssemblyName>
+    <RootNamespace>$(AssemblyName)</RootNamespace>
+    <Version>0.9.8</Version>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="VPet-Simulator.Windows.Interface" Version="1.1.0.72" ExcludeAssets="runtime" />
+    <EmbeddedResource Include="Localization/*.json" LogicalName="VPetLink.Localization.%(Filename).json" WithCulture="false" />
+    <EmbeddedResource Include="Companions/AgentIcons/*.png" LogicalName="VPetLink.AgentIcons.%(Filename).png" />
+    <EmbeddedResource Include="Companions/LittleLoris/LittleLoris.png" LogicalName="VPetLink.LittleLoris.png" />
+    <EmbeddedResource Include="Companions/LittleLoris/Quilt.png" LogicalName="VPetLink.Quilt.png" />
+    <EmbeddedResource Include="Companions/LittleLoris/Music.png" LogicalName="VPetLink.Music.png" />
+    <ProjectReference Include="../../tools/VPetLink.Hooks/VPetLink.Hooks.csproj"
+                      ReferenceOutputAssembly="false" Private="false" OutputItemType="HookRelay" />
+  </ItemGroup>
+
+  <Target Name="PackageVPetLink" AfterTargets="Build"
+          Condition="'$(Configuration)' == 'Release' and '$(DesignTimeBuild)' != 'true'">
+    <PropertyGroup>
+      <_OutputRoot>$(MSBuildProjectDirectory)/../../artifacts/VPetLink</_OutputRoot>
+      <_ModRoot>$(_OutputRoot)/mod/VPetLink</_ModRoot>
+      <_Bridge>../../tools/DeepSeek.VPetLink</_Bridge>
+    </PropertyGroup>
+    <Error Condition="'@(HookRelay)' == ''" Text="未找到 VPetLink.Hooks 转发工具。" />
+    <ItemGroup>
+      <_ModFiles Include="../../mod/info.lps;../../mod/icon.png;../../LICENSE;../../THIRD_PARTY_NOTICES.md" />
+      <!-- 桥接目录还可能包含本机配对信息，分发时只收录程序与清单。 -->
+      <_BridgeFiles Include="$(_Bridge)/index.js;$(_Bridge)/chat.js;$(_Bridge)/package.json;$(_Bridge)/cordis.patch.yml" />
+      <_HookFiles Include="@(HookRelay);@(HookRelay->'%(RootDir)%(Directory)%(Filename).deps.json');@(HookRelay->'%(RootDir)%(Directory)%(Filename).runtimeconfig.json')" />
+    </ItemGroup>
+    <RemoveDir Directories="$(_OutputRoot)/mod" />
+    <Copy SourceFiles="@(_ModFiles)" DestinationFolder="$(_ModRoot)/" />
+    <Copy SourceFiles="$(TargetPath)" DestinationFolder="$(_ModRoot)/plugin/" />
+    <Copy SourceFiles="@(_BridgeFiles)" DestinationFolder="$(_ModRoot)/plugin/deepseek/" />
+    <Copy SourceFiles="@(_HookFiles)" DestinationFolder="$(_ModRoot)/plugin/hooks/" />
+    <ZipDirectory SourceDirectory="$(_OutputRoot)/mod"
+                  DestinationFile="$(_OutputRoot)/VPetLink-$(Version).zip" Overwrite="true" />
+  </Target>
+</Project>

@@ -1,0 +1,31 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UseAppHost>false</UseAppHost>
+    <Version>0.4.0</Version>
+    <RollForward>Major</RollForward>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Include="../../src/VPetLink/Localization/Loc.cs" Link="Loc.cs" />
+    <Compile Include="../../src/VPetLink/Codex/HookConfiguration.cs" Link="HookConfiguration.cs" />
+    <Compile Include="../../src/VPetLink/Codex/HookState.cs" Link="HookState.cs" />
+    <Compile Include="../../src/VPetLink/Codex/HookCache.cs" Link="HookCache.cs" />
+    <Compile Include="../../src/VPetLink/Status/Models.cs" Link="Models.cs" />
+  </ItemGroup>
+
+  <Target Name="PackageHooks" AfterTargets="Build"
+          Condition="'$(Configuration)' == 'Release' and '$(DesignTimeBuild)' != 'true'">
+    <PropertyGroup>
+      <_Stage>$(MSBuildProjectDirectory)/obj/hooks-package</_Stage>
+      <_Output>$(MSBuildProjectDirectory)/../../artifacts/$(MSBuildProjectName)</_Output>
+    </PropertyGroup>
+    <RemoveDir Directories="$(_Stage)" />
+    <MakeDir Directories="$(_Output)" />
+    <Copy SourceFiles="$(TargetPath);$(ProjectDepsFilePath);$(ProjectRuntimeConfigFilePath);$(MSBuildProjectDirectory)/../../LICENSE"
+          DestinationFolder="$(_Stage)" />
+    <ZipDirectory SourceDirectory="$(_Stage)" DestinationFile="$(_Output)/$(MSBuildProjectName)-$(Version).zip" Overwrite="true" />
+  </Target>
+</Project>
