@@ -4,7 +4,7 @@
     <UseWPF>true</UseWPF>
     <AssemblyName>VPet.Plugin.VPetLink</AssemblyName>
     <RootNamespace>$(AssemblyName)</RootNamespace>
-    <Version>0.9.8</Version>
+    <Version>1.0.0</Version>
   </PropertyGroup>
   <ItemGroup>
     <PackageReference Include="VPet-Simulator.Windows.Interface" Version="1.1.0.72" ExcludeAssets="runtime" />
